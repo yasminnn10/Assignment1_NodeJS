@@ -1,0 +1,43 @@
+# Assignment 1 – Node.js REST API
+
+## Project Description
+This project is a REST API for managing a movie database, developed using Node.js.
+
+The API allows users to create, view, filter, update, replace, and delete movie records.
+
+## Technologies Used
+- Node.js
+- JavaScript
+- REST API
+- JSON
+
+## Project Structure
+- `data/` – stores movie data.
+- `src/` – contains the application source code.
+  - `server.js` – starts the server.
+  - `router.js` – handles API routes.
+  - `handlers.js` – processes requests.
+  - `storage.js` – manages movie data.
+  - `validate.js` – validates input data.
+  - `utils.js` – utility functions.
+- `postman/` – contains the Postman collection.
+- `package.json` – project configuration.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/movies` | Get all movies |
+| POST | `/api/movies` | Create a new movie |
+| GET | `/api/movies?genre=Fantasy` | Filter movies by genre |
+| PATCH | `/api/movies/:id` | Update movie information |
+| PUT | `/api/movies/:id` | Replace a movie |
+| DELETE | `/api/movies/:id` | Delete a movie |
+
+## Testing
+All API endpoints were tested using Postman.
+
+The Postman collection is available in the `postman/` folder.
+
+## Author
+Yasmina Kashtaeva

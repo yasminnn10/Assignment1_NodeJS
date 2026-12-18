@@ -23,7 +23,7 @@ async function router(req, res) {
 
     return sendJson(res, 200, {
       name: "Yasmina",
-      group: "YOUR GROUP",
+      group: "SE-2532",
       variant: 2,
       resource: "Movies",
       endpoints: [
