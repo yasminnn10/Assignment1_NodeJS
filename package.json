@@ -1,14 +1,19 @@
+
 {
   "name": "assignment1_nodejs",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
- "scripts": {
-  "start": "node src/server.js",
-  "dev": "node --watch src/server.js"
-},
-  "keywords": [],
-  "author": "",
+  "description": "REST API for managing a movie database using Node.js",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "rest-api",
+    "movies"
+  ],
+  "author": "Yasmina Kashtaeva",
   "license": "ISC",
   "type": "commonjs"
 }
