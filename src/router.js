@@ -8,6 +8,8 @@ const {
   deleteMovie
 } = require("./handlers");
 
+const { sendJson } = require("./utils");
+
 const API_PATH = "/api/movies";
 
 async function router(req, res) {
@@ -15,7 +17,6 @@ async function router(req, res) {
   const method = req.method;
   const pathname = url.pathname;
 
-  // Main information route
   if (pathname === "/") {
     if (method !== "GET") {
       return sendMethodNotAllowed(res, ["GET"]);
@@ -37,7 +38,6 @@ async function router(req, res) {
     });
   }
 
-  // All movies
   if (pathname === API_PATH) {
     if (method === "GET") {
       return getMovies(req, res, url);
@@ -50,7 +50,6 @@ async function router(req, res) {
     return sendMethodNotAllowed(res, ["GET", "POST"]);
   }
 
-  // One movie by ID
   const match = pathname.match(/^\/api\/movies\/([^/]+)$/);
 
   if (match) {
@@ -78,7 +77,7 @@ async function router(req, res) {
     );
   }
 
-  sendJson(res, 404, {
+  return sendJson(res, 404, {
     error: {
       status: 404,
       message: "Route not found"
@@ -87,8 +86,6 @@ async function router(req, res) {
 }
 
 function sendMethodNotAllowed(res, allowedMethods) {
-  const { sendJson } = require("./utils");
-
   sendJson(
     res,
     405,
@@ -101,7 +98,5 @@ function sendMethodNotAllowed(res, allowedMethods) {
     { Allow: allowedMethods.join(", ") }
   );
 }
-
-const { sendJson } = require("./utils");
 
 module.exports = router;
