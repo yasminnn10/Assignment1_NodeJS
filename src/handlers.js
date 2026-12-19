@@ -18,7 +18,6 @@ function cleanMovie(data) {
   return movie;
 }
 
-// GET: Show all movies
 async function getMovies(req, res, url) {
   let movies = await readAll();
 
@@ -36,7 +35,6 @@ async function getMovies(req, res, url) {
   });
 }
 
-// GET: Show one movie
 async function getMovie(req, res, id) {
   const movies = await readAll();
   const movie = movies.find(item => item.id === id);
@@ -50,7 +48,6 @@ async function getMovie(req, res, id) {
   sendJson(res, 200, { data: movie });
 }
 
-// POST: Create a movie
 async function createMovie(req, res) {
   const body = await parseBody(req);
   const errors = validateMovie(body);
@@ -83,7 +80,6 @@ async function createMovie(req, res) {
   });
 }
 
-// PUT: Replace a movie
 async function replaceMovie(req, res, id) {
   const movies = await readAll();
   const index = movies.findIndex(item => item.id === id);
@@ -122,7 +118,6 @@ async function replaceMovie(req, res, id) {
   sendJson(res, 200, { data: updatedMovie });
 }
 
-// PATCH: Update selected fields
 async function updateMovie(req, res, id) {
   const movies = await readAll();
   const index = movies.findIndex(item => item.id === id);
@@ -170,7 +165,6 @@ async function updateMovie(req, res, id) {
   sendJson(res, 200, { data: updatedMovie });
 }
 
-// DELETE: Delete a movie
 async function deleteMovie(req, res, id) {
   const movies = await readAll();
   const index = movies.findIndex(item => item.id === id);
