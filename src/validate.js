@@ -3,7 +3,6 @@ const currentYear = new Date().getFullYear();
 
 function validateMovie(data, partial = false) {
   const errors = [];
-
   const requiredFields = ["title", "genre", "year", "rating"];
 
   if (!partial) {
