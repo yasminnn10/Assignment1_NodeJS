@@ -1,48 +1,129 @@
 
 # Assignment 1 – Node.js REST API
 
-## Project Description
+## About the Project
 
-This project is a REST API for managing a movie database, developed using Node.js.
+For this assignment, I created a simple REST API for managing a movie database using Node.js.
 
-The API allows users to create, view, filter, update, replace, and delete movie records.
+The API allows users to view movies, add new ones, search by genre, update movie information, and delete movies.
 
-## Technologies Used
+## Student Information
+
+- Name: Yasmina Kashtaeva
+- Group: SE-2532
+- Variant: 2
+- Last digit of Student ID: [ADD YOUR LAST DIGIT]
+
+## Technologies
 
 - Node.js
 - JavaScript
-- REST API
+- HTTP module
 - JSON
+- Postman
+
+## How to Run the Project
+
+1. Clone the repository from GitHub.
+2. Open the project folder in the terminal.
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the server:
+
+```bash
+npm start
+```
+
+You can also use development mode:
+
+```bash
+npm run dev
+```
+
+The server will be available at `http://localhost:3000`.
 
 ## Project Structure
 
-- `data/` – stores movie data.
-- `src/` – contains the application source code:
+- `data/` – contains the movie database.
+- `src/` – contains the main application files:
   - `server.js` – starts the server.
   - `router.js` – handles API routes.
-  - `handlers.js` – processes requests.
-  - `storage.js` – manages movie data.
-  - `validate.js` – validates input data.
-  - `utils.js` – utility functions.
+  - `handlers.js` – contains the functions for movie operations.
+  - `storage.js` – reads and saves movie data.
+  - `validate.js` – checks the data before saving.
+  - `utils.js` – contains helper functions.
 - `postman/` – contains the Postman collection.
-- `package.json` – project configuration.
+- `package.json` – contains project information and scripts.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/` | Get information about the API |
 | GET | `/api/movies` | Get all movies |
-| POST | `/api/movies` | Create a new movie |
-| GET | `/api/movies?genre=Fantasy` | Filter movies by genre |
-| PATCH | `/api/movies/:id` | Update movie information |
-| PUT | `/api/movies/:id` | Replace a movie |
+| GET | `/api/movies/:id` | Get a movie by ID |
+| POST | `/api/movies` | Add a new movie |
+| PUT | `/api/movies/:id` | Replace movie information |
+| PATCH | `/api/movies/:id` | Update selected movie fields |
 | DELETE | `/api/movies/:id` | Delete a movie |
+
+## cURL Examples
+
+Get all movies:
+
+```bash
+curl http://localhost:3000/api/movies
+```
+
+Get a movie by ID:
+
+```bash
+curl http://localhost:3000/api/movies/a1000000-0000-4000-8000-000000000001
+```
+
+Add a new movie:
+
+```bash
+curl -X POST http://localhost:3000/api/movies \
+-H "Content-Type: application/json" \
+-d '{"title":"The Matrix","genre":"Sci-Fi","year":1999,"rating":8.7}'
+```
+
+Replace a movie:
+
+```bash
+curl -X PUT http://localhost:3000/api/movies/a1000000-0000-4000-8000-000000000001 \
+-H "Content-Type: application/json" \
+-d '{"title":"Avatar Updated","genre":"Fantasy","year":2009,"rating":8.0}'
+```
+
+Update a movie rating:
+
+```bash
+curl -X PATCH http://localhost:3000/api/movies/a1000000-0000-4000-8000-000000000001 \
+-H "Content-Type: application/json" \
+-d '{"rating":9.0}'
+```
+
+Delete a movie:
+
+```bash
+curl -X DELETE http://localhost:3000/api/movies/a1000000-0000-4000-8000-000000000001
+```
 
 ## Testing
 
-All API endpoints were tested using Postman.
+I tested the API using Postman. I checked the main operations, including adding, viewing, updating, filtering, and deleting movies.
 
-The Postman collection is available in the `postman/` folder.
+The Postman collection is included in the `postman/` folder.
+
+## AI Usage
+
+I used ChatGPT to help me understand some Node.js concepts, check parts of my code, fix errors, and improve the project documentation.
 
 ## Author
 
